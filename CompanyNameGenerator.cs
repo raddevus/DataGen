@@ -22,7 +22,7 @@ public class CompanyNameGenerator{
       int nounsCount = Nouns.Distinct().Count();
       int companyTypesCount = CompanyType.Distinct().Count();
       int maxCount = (int)(adjectivesCount * nounsCount * companyTypesCount * .8);
-
+      Console.WriteLine($"Will generate {maxCount} company names");
       while (generated.Count < maxCount){
          string value = CreateNext();
          if (generated.Add(value)) yield return value;
