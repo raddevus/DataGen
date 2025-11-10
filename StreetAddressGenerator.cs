@@ -1,53 +1,44 @@
 
-public class CompanyNameGenerator{
+public class StreetAddressGenerator{
    private Random _random;
-   private string [] Adjectives = {
-    "Agile","Bold","Bright","Brisk","Brilliant","Calm","Clever","Clear","Cloudy","Cool",
-    "Creative","Crisp","Curious","Daring","Deep","Dynamic","Eager","Early","Easy","Electric",
-    "Elegant","Epic","Fast","Fearless","Fierce","Fresh","Friendly","Giant","Global","Golden",
-    "Grand","Green","Happy","Hardy","Heroic","High","Humble","Hyper","Ideal","Infinite",
-    "Innovative","Instant","Intrepid","Jolly","Jumbo","Kind","Lean","Light","Lively","Loyal",
-    "Lucky","Magic","Massive","Mighty","Modern","Modest","Nimble","Noble","Open","Optimal",
-    "Peaceful","Perfect","Playful","Polished","Powerful","Prime","Proud","Pure","Quick","Quiet",
-    "Rapid","Rare","Ready","Real","Red","Reliable","Rich","Robust","Savvy","Sharp",
-    "Shiny","Simple","Smart","Solid","Speedy","Steady","Strong","Super","Swift","Tidy",
-    "Tiny","True","Trusty","Unique","Upbeat","Vast","Vibrant","Warm","Wise","Witty"
-};
-   private string [] Nouns  = {
-    "Arrow","Atlas","Aurora","Beacon","Bridge","Burst","Byte","Canvas","Circuit","Clarity",
-    "Cloud","Core","Craft","Crate","Dash","Data","Drive","Echo","Edge","Element",
-    "Engine","Field","Flame","Flow","Forge","Frame","Front","Fusion","Gear","Globe",
-    "Grid","Halo","Harbor","Horizon","Hub","Idea","Impact","Index","Insight","Jet",
-    "Lab","Launch","Layer","Leaf","Light","Link","Logic","Loop","Matrix","Method",
-    "Mind","Mode","Motion","Nest","Node","Orbit","Origin","Path","Peak","Pixel",
-    "Point","Portal","Pulse","Quest","Radar","Ray","Realm","Rise","River","Root",
-    "Scope","Shift","Signal","Sky","Source","Spark","Sphere","Stack","Stage","Star",
-    "Stone","Stream","Structure","Studio","Surge","Switch","System","Thread","Token","Trail",
-    "Unit","Vault","Vector","Verse","View","Wave","Well","Wing","Wire","Zone"
+   private string [] Names = {
+    "Oakwood","Maple","Cedar","Pine","Elm","Willow","Birch","Chestnut","Spruce","Redwood",
+    "Riverbend","Lakeshore","Bayview","Hilltop","Meadow","Brookside","Valley","Ridge","Canyon","Summit",
+    "Sunset","Sunrise","Golden","Silver","Crystal","Amber","Sapphire","Emerald","Diamond","Pearl",
+    "Main","Broadway","Center","Union","Liberty","Washington","Jefferson","Lincoln","Roosevelt","Franklin",
+    "Adams","Jackson","Madison","Monroe","Grant","Cleveland","Kennedy","Reagan","Clinton","Obama",
+    "Heritage","Freedom","Independence","Patriot","Veterans","Frontier","Prospect","Commerce","Market","Exchange",
+    "Innovation","Enterprise","Venture","Progress","Unity","Harmony","Tranquil","Serenity","Peaceful","Hope",
+    "Aspen","Juniper","Hickory","Sycamore","Laurel","Magnolia","Dogwood","Poplar","Cottonwood","Alder",
+    "Foxglove","Bluebell","Marigold","Rosewood","Ivy","Fern","Thistle","Clover","Daisy","Lily",
+    "Stonebridge","Ironwood","Copperfield","Windmill","Millstone","Harvest","Prairie","Homestead","Overlook","Highland"
 };
  
-   private string [] CompanyType = {
-    "LLC","Inc.","Ltd.","Co.","Corp.","GmbH","S.A.","Pty Ltd","PLC","BV"
-}; 
+   private string [] RoadTypes = {
+    "Street","Avenue","Road","Lane","Boulevard","Drive","Court","Place","Terrace","Way",
+    "Circle","Trail","Parkway","Loop","Crescent","Highway","Alley","Row","Path","Run",
+    "View","Walk","Point","Glen","Ridge","Hill","Knoll","Pass","Crossing","Commons",
+    "Square","Center","Heights","Hollow","Landing","Meadow","Creek","Fork","Branch","Trace",
+    "Turn","Vista","Bridge","Harbor","Bay","Field","Garden","Plaza","Promenade","Esplanade"
+};
 
-   public CompanyNameGenerator(int seed = 42 ){
+   public StreetAddressGenerator(int seed = 42 ){
       _random = new();
    }
 
    private string CreateNext(){
-      var adjective = Adjectives[_random.Next(Adjectives.Length)];
-      var noun = Nouns[_random.Next(Nouns.Length)];
-      var companyType = CompanyType[_random.Next(CompanyType.Length)];
-      return $"{adjective} {noun} {companyType}".Trim();
+      var streetNumber = _random.Next();
+      var name = Names[_random.Next(Names.Length)];
+      var roadType = RoadTypes[_random.Next(RoadTypes.Length)];
+      return $"{streetNumber} {name} {roadType}".Trim();
    }
 
-   public IEnumerable<string> GetCompanyNames(){
+   public IEnumerable<string> GetStreetAddresses(){
       HashSet<string> generated = new();
-      int adjectivesCount = Adjectives.Distinct().Count();
-      int nounsCount = Nouns.Distinct().Count();
-      int companyTypesCount = CompanyType.Distinct().Count();
-      int maxCount = (int)(adjectivesCount * nounsCount * companyTypesCount * .8);
-      Console.WriteLine($"Will generate {maxCount} company names");
+      int namesCount = Names.Distinct().Count();
+      int roadTypesCount = RoadTypes.Distinct().Count();
+      int maxCount = (int)(namesCount * roadTypesCount  * .8);
+      Console.WriteLine($"Will generate {maxCount} street addresses");
       while (generated.Count < maxCount){
          string value = CreateNext();
          if (generated.Add(value)) yield return value;
