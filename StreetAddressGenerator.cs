@@ -27,7 +27,7 @@ public class StreetAddressGenerator{
    }
 
    private string CreateNext(){
-      var streetNumber = _random.Next();
+      var streetNumber = _random.Next(100, 10001);
       var name = Names[_random.Next(Names.Length)];
       var roadType = RoadTypes[_random.Next(RoadTypes.Length)];
       return $"{streetNumber} {name} {roadType}".Trim();

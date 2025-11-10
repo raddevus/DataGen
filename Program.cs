@@ -17,3 +17,8 @@ var allNames = cng.GetCompanyNames();
 foreach (var c in allNames.Take(displayCount)){
    Console.WriteLine(c);
 }
+StreetAddressGenerator sag = new();
+var allStreets = sag.GetStreetAddresses();
+foreach (var c in allStreets.Take(displayCount)){
+   Console.WriteLine(c);
+}
