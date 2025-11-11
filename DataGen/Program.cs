@@ -1,4 +1,5 @@
-﻿
+﻿using DataGen;
+
 CompanyNameGenerator cng = new();
 
 // will display 10 company names after generating

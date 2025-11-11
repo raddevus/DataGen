@@ -1,3 +1,4 @@
+namespace DataGen;
 
 public class StreetAddressGenerator{
    private Random _random;

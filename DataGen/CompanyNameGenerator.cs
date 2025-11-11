@@ -1,4 +1,4 @@
-
+namespace DataGen;
 public class CompanyNameGenerator{
    private Random _random;
    private string [] Adjectives = {

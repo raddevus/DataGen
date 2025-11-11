@@ -1,4 +1,6 @@
-public class StateCityZipGenerator{
+namespace DataGen;
+
+public class CityStateZipGenerator{
 
    private (String City, System.String State, System.String ZipCode)[] CityStates {get;set;} = new (string City, string State, string ZipCode)[]
    {
@@ -54,7 +56,7 @@ public class StateCityZipGenerator{
        ("Cheyenne", "WY", "82001"), ("Casper", "WY", "82601"), ("Laramie", "WY", "82070")
    };
    public Random _random;
-   public StateCityZipGenerator(){
+   public CityStateZipGenerator(){
       _random = new();
    }
 
