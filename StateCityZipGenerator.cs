@@ -1,6 +1,6 @@
 public class StateCityZipGenerator{
 
-   private (System.String City, System.String State, System.String ZipCode)[] CityStates {get;set;} = new (string City, string State, string ZipCode)[]
+   private (String City, System.String State, System.String ZipCode)[] CityStates {get;set;} = new (string City, string State, string ZipCode)[]
    {
        ("Birmingham", "AL", "35203"), ("Mobile", "AL", "36602"), ("Montgomery", "AL", "36104"),
        ("Anchorage", "AK", "99501"), ("Fairbanks", "AK", "99701"), ("Juneau", "AK", "99801"),
@@ -53,4 +53,12 @@ public class StateCityZipGenerator{
        ("Milwaukee", "WI", "53202"), ("Madison", "WI", "53703"), ("Green Bay", "WI", "54301"),
        ("Cheyenne", "WY", "82001"), ("Casper", "WY", "82601"), ("Laramie", "WY", "82070")
    };
+   public Random _random;
+   public StateCityZipGenerator(){
+      _random = new();
+   }
+
+   public (System.String City, System.String State, System.String ZipCode) GetCityStateZip(){
+      return CityStates[_random.Next(CityStates.Length)];
+   }
 }
